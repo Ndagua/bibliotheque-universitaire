@@ -11,9 +11,7 @@ disponibilité, enregistrer les emprunts et les retours, et ajouter de nouveaux 
 🔗 **Démo en ligne** : https://ndagua.github.io/bibliotheque-universitaire/
 💻 **Stack** : React 19, Vite 8, JavaScript (ES modules), CSS
 
-<!-- TODO : ajouter une capture d'écran
 ![Capture d'écran de l'application](docs/capture.png)
--->
 
 ## ✨ Fonctionnalités
 
