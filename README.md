@@ -1,68 +1,59 @@
-# La Bibliothèque
+# 📚 Bibliothèque universitaire
 
-Application web de gestion de bibliothèque créée avec React 19 et Vite. Elle permet de consulter un catalogue de livres, de suivre leur disponibilité et d'ajouter de nouveaux ouvrages.
+Application web de gestion de bibliothèque : consulter un catalogue de livres, suivre leur
+disponibilité, enregistrer les emprunts et les retours, et ajouter de nouveaux ouvrages.
 
-## Fonctionnalités
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Licence](https://img.shields.io/badge/licence-MIT-green?style=flat-square)
 
-- Afficher le nombre total de livres du catalogue.
-- Afficher le nombre de livres actuellement disponibles.
-- Distinguer les livres disponibles des livres empruntés.
-- Emprunter un livre et le remettre en rayon.
-- Ajouter un livre avec son titre et son auteur.
-- Afficher une interface responsive adaptée aux ordinateurs et aux appareils mobiles.
+🔗 **Démo en ligne** : <!-- TODO : coller le lien GitHub Pages / Netlify ici -->
+💻 **Stack** : React 19, Vite 8, JavaScript (ES modules), CSS
 
-## Technologies utilisées
+<!-- TODO : ajouter une capture d'écran
+![Capture d'écran de l'application](docs/capture.png)
+-->
 
-- React 19
-- Vite 8
-- JavaScript (ES modules)
-- CSS
-- ESLint
+## ✨ Fonctionnalités
 
-## Prérequis
+- Afficher le nombre total de livres du catalogue
+- Afficher le nombre de livres actuellement disponibles
+- Distinguer visuellement les livres disponibles des livres empruntés
+- Emprunter un livre et le remettre en rayon
+- Ajouter un livre avec son titre et son auteur
+- Interface responsive : ordinateur et mobile
 
-- Node.js
-- npm
+## 🚀 Lancer le projet
 
-## Installation
+Prérequis : Node.js et npm.
 
-Depuis le dossier du projet :
-
-```sh
+```bash
 npm install
-```
-
-## Lancement
-
-Pour démarrer le serveur de développement :
-
-```sh
 npm run dev
 ```
 
-L'application est généralement disponible à l'adresse indiquée dans le terminal, par défaut :
+L'application est disponible par défaut sur http://localhost:5173
 
-```text
-http://localhost:5173
-```
+### Scripts disponibles
 
-## Scripts disponibles
+| Commande | Effet |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production dans `dist/` |
+| `npm run preview` | Prévisualisation du build |
+| `npm run lint` | Vérification ESLint |
 
-- `npm run dev` : lance le serveur de développement.
-- `npm run build` : crée la version de production dans le dossier `dist`.
-- `npm run preview` : prévisualise localement la version de production.
-- `npm run lint` : vérifie le code avec ESLint.
+Vérification complète avant de pousser du code :
 
-Exemple de vérification complète :
-
-```sh
+```bash
 npm run lint
 npm run build
 ```
 
-## Structure du projet
+## 🗂 Structure du projet
 
-```text
+```
 src/
 ├── components/
 │   └── BookCard.jsx   # Carte présentant un livre
@@ -72,8 +63,21 @@ src/
 └── main.jsx           # Point d'entrée React
 ```
 
-## Fonctionnement
+## 🧠 Choix techniques
 
-Les données initiales du catalogue sont définies dans `src/App.jsx`. L'état est géré côté client avec `useState`. Les actions d'emprunt, de retour et d'ajout mettent à jour l'affichage immédiatement.
+- **État local avec `useState`** : le périmètre (un seul écran, catalogue en mémoire) ne justifie
+  ni Redux ni Context. L'état reste centralisé dans `App.jsx` et descend en props.
+- **Composant `BookCard` isolé** : la présentation d'un livre est séparée de la logique d'emprunt,
+  ce qui rend la carte réutilisable et testable.
+- **Vite** : démarrage instantané et build optimisé, sans configuration.
+- **Pas de backend volontairement** : le projet porte sur l'interface et la gestion d'état.
 
-Les modifications ne sont pas enregistrées dans une base de données : elles sont perdues lors du rechargement de la page.
+## ⚠️ Limites connues
+
+Les données initiales sont définies dans `src/App.jsx` et les modifications ne sont pas persistées :
+elles sont perdues au rechargement de la page. Une évolution naturelle serait un `localStorage`
+puis une API REST.
+
+## 📄 Licence
+
+MIT — voir [LICENSE](LICENSE).
